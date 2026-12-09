@@ -29,6 +29,23 @@ public class DFS {
             }
         }
     }
+
+    public static boolean hasPath(ArrayList<edges>[] graphs ,int curr,int des,boolean[] vist)
+    {
+        if(curr==des)
+        {
+            return true;
+        }
+            vist[curr] = true;
+            for (int i = 0; i < graphs[curr].size(); i++) {
+                edges e = graphs[curr].get(i);
+                if (!vist[e.des] && hasPath(graphs, e.des, des, vist))
+                {
+                    return true;
+                }
+            }
+            return false ;
+    }
     public static void main(String[] args) {
 
         ArrayList<edges>[] graphs=new ArrayList[7];
@@ -60,6 +77,7 @@ public class DFS {
         graphs[6].add(new edges(6, 5, 1));
 
         boolean[] vist=new boolean[graphs.length];
-        dfs(graphs,0,vist);
+        System.out.println(hasPath(graphs,0,7,vist));
+
     }
 }
