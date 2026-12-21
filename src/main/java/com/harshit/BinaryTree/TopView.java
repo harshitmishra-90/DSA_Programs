@@ -27,40 +27,43 @@ public class TopView {
     }
     public static void topview(node root)
     {
-        Queue<info> queue =new LinkedList<>();
-        HashMap<Integer,node> maps =new HashMap<>();
+        Queue<info> q=new LinkedList<>();
         int min=0;
         int max=0;
-        queue.add(new info(root,0));
-        queue.add(null);
-        while(!queue.isEmpty())
-
+        HashMap<Integer,node> maps=new HashMap<>();
+        q.add(new info(root,0));
+        q.add(null);
+        while(!q.isEmpty())
         {
-            info curr =queue.remove();
-            if(curr==null)
+            info curr =q.remove();
+            if(curr.node==null)
             {
-                if(queue.isEmpty())
+                if (q.isEmpty())
+                {
                     break;
-                else
-                    queue.add(null);
+                }
+                else {
+                    q.add(null);
+                }
             }
-            else {
-                if (!maps.containsKey(curr.hd)) {
-                    maps.put(curr.hd, curr.node);
-                }
-                if (curr.node.left != null) {
-                    queue.add(new info(curr.node.left, curr.hd-1));
-                    min = Math.min(min, curr.hd-1);
-                }
-                if (curr.node.right != null) {
-                    queue.add(new info(curr.node.right, curr.hd+1));
-                    max = Math.max(max, curr.hd+1);
-                }
+            if(!maps.containsKey(curr.hd))
+            {
+                maps.put(curr.hd,curr.node);
+            }
+            if(curr.node.left!=null)
+            {
+                q.add(new info(curr.node.left, curr.hd-1));
+                min=Math.min(min,curr.hd-1);
+            }
+            if(curr.node.right!=null)
+            {
+                q.add(new info(curr.node.right,curr.hd+1));
+                max=Math.max(max,curr.hd+1);
             }
         }
         for(int i=min;i<=max;i++)
         {
-            System.out.println(maps.get(i).data);
+            System.out.print(maps.get(i).data+" ");
         }
     }
     public static void main(String[] args) {
