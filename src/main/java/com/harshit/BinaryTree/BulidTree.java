@@ -69,24 +69,32 @@ public class BulidTree {
             {
                 return ;
             }
-            Queue<node> queue=new LinkedList<>();
-            queue.add(root);
-            queue.add(null);
-            while(!queue.isEmpty()) {
-                node currNode = queue.remove();
-                if (currNode == null)
+            Queue<node> q =new LinkedList<>();
+            q.add(root);
+            q.add(null);
+            while(!q.isEmpty())
+            {
+                node curr=q.remove();
+                if(curr==null)
                 {
                     System.out.println();
-                     if (queue.isEmpty()) {
+                    if(q.isEmpty()) {
                         break;
-                     } else queue.add(null);
+                    }
+                    else{
+                        q.add(null);
+                    }
                 }
                 else {
-                    System.out.print(currNode.root+" ");
-                    if(currNode.left!=null)
-                        queue.add(currNode.left);
-                    if (currNode.right!=null)
-                        queue.add(currNode.right);
+                    System.out.print(curr.root+" ");
+                    if(curr.left!=null)
+                    {
+                        q.add(curr.left);
+                    }
+                    if(curr.right!=null)
+                    {
+                        q.add(curr.right);
+                    }
                 }
             }
         }
